@@ -1,0 +1,19 @@
+# ===== Java / Maven =====
+target/
+*.class
+
+# ===== Éditeurs =====
+.idea/
+*.iml
+.vscode/
+
+# ===== Systèmes d'exploitation =====
+Thumbs.db
+.DS_Store
+
+# ===== Logs =====
+*.log
+
+# ===== Secrets =====
+.env
+*.env
