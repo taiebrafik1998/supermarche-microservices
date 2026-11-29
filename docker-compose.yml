@@ -1,0 +1,23 @@
+name: supermarche
+
+services:
+  postgres-catalogue:
+    image: postgres:17
+    container_name: postgres-catalogue
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: catalogue_db
+      POSTGRES_USER: ${CATALOGUE_DB_USER}
+      POSTGRES_PASSWORD: ${CATALOGUE_DB_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-catalogue-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-catalogue-data:
