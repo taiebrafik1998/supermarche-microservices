@@ -22,8 +22,11 @@ Logiciel de gestion de supermarché construit en architecture microservices, dan
 | `postgres-catalogue` | Base de données du service catalogue | 5433 |
 | `rabbitmq` | Bus de messages entre services (AMQP) | 5672 |
 | `rabbitmq` (interface web) | Administration de RabbitMQ | 15672 |
+| `prometheus` | Collecte et stockage des métriques | 9090 |
+| `grafana` | Visualisation des métriques | 3000 |
 
 Chaque service dispose de sa propre base de données, dans son propre conteneur, afin qu'une panne reste locale.
+La surveillance ne dépend d'aucun autre composant : elle reste disponible pour observer une panne.
 
 ## Prérequis
 
@@ -74,7 +77,7 @@ Les données sont conservées dans des volumes Docker. Pour tout supprimer, donn
 ## État du projet
 
 - [x] Socle : PostgreSQL (catalogue) et RabbitMQ, avec contrôles de santé
-- [ ] Surveillance : Prometheus et Grafana
+- [x] Surveillance : Prometheus et Grafana
 - [ ] Service catalogue
 - [ ] CI avec GitHub Actions
 - [ ] API Gateway
