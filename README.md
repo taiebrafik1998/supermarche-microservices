@@ -32,6 +32,7 @@ La surveillance ne dépend d'aucun autre composant : elle reste disponible pour 
 
 - Docker Desktop (avec Docker Compose v2)
 - Git
+- Java 21 (JDK)
 
 ## Démarrage rapide
 
@@ -66,6 +67,24 @@ La surveillance ne dépend d'aucun autre composant : elle reste disponible pour 
 
    Tous les conteneurs doivent afficher `(healthy)`. L'interface de RabbitMQ est accessible sur http://localhost:15672.
 
+## Lancer le service catalogue
+
+Depuis le dossier du service :
+
+```bash
+cd services/catalogue-service
+./mvnw spring-boot:run
+```
+
+Sous Windows PowerShell : `.\mvnw.cmd spring-boot:run`
+
+| Endpoint | Rôle |
+|---|---|
+| http://localhost:8080/actuator/health | État de santé du service |
+| http://localhost:8080/actuator/prometheus | Métriques au format Prometheus |
+
+Prometheus collecte automatiquement ces métriques (job `catalogue-service`).
+
 ## Arrêter l'infrastructure
 
 ```bash
@@ -78,7 +97,8 @@ Les données sont conservées dans des volumes Docker. Pour tout supprimer, donn
 
 - [x] Socle : PostgreSQL (catalogue) et RabbitMQ, avec contrôles de santé
 - [x] Surveillance : Prometheus et Grafana
-- [ ] Service catalogue
+- [x] Service catalogue : squelette, santé et métriques
+- [ ] Service catalogue : produits et base de données
 - [ ] CI avec GitHub Actions
 - [ ] API Gateway
 - [ ] Services stock, ventes, auth et achats
